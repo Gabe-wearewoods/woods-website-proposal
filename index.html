@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Woods Homepage v2 Prototype</title>
+<meta name="description" content="Woods is a brand and design agency in Calgary, working globally. Brand strategy, identity, websites, UI/UX and marketing for ambitious B2B leaders. Book 30 minutes with Jeff Woods.">
 <meta name="claude:search" content="A scrolling prototype of a design agency homepage built as a vertical ad: a reel that grows out of the headline, stacked proof scenes, a sideways work track, floating service previews, a brief builder and an inline booking calendar. Dark, bold type with an orange accent and smooth scroll motion. Dummy content for structure review, like an agency landing page or scrollytelling site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,7 +53,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 <header class="nav" id="nav">
   <a href="#top" class="logo" aria-label="Woods home">woods</a>
   <nav class="links" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#belief">Studio</a><a href="#voices">Insights</a></nav>
-  <button class="pill" data-book data-cursor="Book"><span class="av media" aria-hidden="true"></span><span class="txt"><b>Book 30 min with Jeff</b><small>Next opening: Tue 10:30 MT</small></span><span class="go" aria-hidden="true">&#8599;</span></button>
+  <button class="pill" data-book data-cta="nav" data-cursor="Book"><span class="av media" aria-hidden="true"></span><span class="txt"><b>Book 30 min with Jeff</b><small>Next opening: Tue 10:30 MT</small></span><span class="go" aria-hidden="true">&#8599;</span></button>
 </header>
 
 <main id="main">
@@ -96,8 +97,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
       <div class="cap" id="cap"><a class="chip" href="#wins"><i></i>Zero to $38M acquisition</a><span class="chip">Placeholder reel. Original synth track made live in the browser</span></div>
     </div>
     <div class="band-low" id="heroLow">
-      <p>Woods is a brand and digital studio in Calgary. We help ambitious B2B leaders build brands that win the room, online and off.</p>
-      <div class="ctas"><button class="btn pri" data-book>Book 30 min with Jeff</button><button class="btn ghost" data-play="jump">&#9654; Play the reel with sound</button></div>
+      <p>Woods is a brand and design agency in Calgary, working globally. We help ambitious B2B leaders build brands that win the room, online and off.</p>
+      <div class="ctas"><button class="btn pri" data-book data-cta="hero">Book 30 min with Jeff</button><button class="btn ghost" data-play="jump">&#9654; Play the reel with sound</button></div>
     </div>
     <div class="scrollcue">Scroll</div>
   </div>
@@ -239,7 +240,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
   <div class="wrap"><h2 style="font-weight:900;font-size:clamp(36px,5vw,72px);line-height:1;letter-spacing:-.045em">In their words.</h2><span class="sample">Placeholder quotes. Real client quotes go here.</span></div>
   <div class="qrow" id="q1"></div>
   <div class="qrow rev" id="q2"></div>
-  <div class="center"><button class="btn pri" data-book>Become the next story. Book a call</button></div>
+  <div class="center"><button class="btn pri" data-book data-cta="testimonials">Become the next story. Book a call</button></div>
 </section>
 
 <!-- ================= 08 BRIEF BUILDER ================= -->
@@ -267,11 +268,34 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
     <div class="est" aria-live="polite">
       <div><small>Typical timeline</small><b id="estTime">Pick a service</b></div>
       <div><small>Usually starts at</small><b id="estPrice">Set by Woods</b></div>
-      <button class="btn pri" data-book="brief">Book a call with this brief</button>
+      <button class="btn pri" data-book="brief" data-cta="brief">Book a call with this brief</button>
     </div>
     <p class="sample" style="margin-top:14px;text-align:center">Ranges are placeholders. Every project is scoped on the call.</p>
   </div>
 </section>
+
+<!-- ================= 08b FAQ (answer engines) ================= -->
+<style>
+.faq{max-width:900px;margin:0 auto}
+.faq h2{margin-bottom:28px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.02em;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:30px;font-weight:400;color:var(--acc);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:#c8c8c4;padding:0 0 24px;max-width:720px}
+</style>
+<section class="sec" id="faq" aria-label="Frequently asked questions">
+  <div class="wrap faq">
+    <h2>Straight answers.</h2>
+    <details open><summary>What does Woods do?</summary><p>Woods is a brand and design agency in Calgary, Alberta, working with clients globally. We align brand strategy, positioning, identity, websites, UI/UX and marketing for ambitious B2B leaders, so growth is purposeful and results are measurable.</p></details>
+    <details><summary>Where is Woods based?</summary><p>Our studio is in Calgary, Alberta, Canada. We work with clients across Canada, the United States, the United Kingdom and beyond.</p></details>
+    <details><summary>What results have clients seen?</summary><p>NewLeaf Cannabis went from concept to 37 stores and a $38M acquisition. Cineplex VIP rolled out one identity system across 35 locations. Neobi grew revenue 300% after repositioning as an enterprise analytics platform.</p></details>
+    <details><summary>How can we work together?</summary><p>Three ways: Fractional, an embedded marketing team inside your business. Retainers, consistent creative and campaign support. Projects, a scoped engagement with a fixed budget and timeline.</p></details>
+    <details><summary>How do we start?</summary><p>Book a 30 minute call with Jeff Woods, our CEO. Bring the goal, and you leave with a read on your brand, two quick wins and a clear next step.</p></details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Woods do?","acceptedAnswer":{"@type":"Answer","text":"Woods is a brand and design agency in Calgary, Alberta, working with clients globally. We align brand strategy, positioning, identity, websites, UI/UX and marketing for ambitious B2B leaders."}},{"@type":"Question","name":"Where is Woods based?","acceptedAnswer":{"@type":"Answer","text":"Calgary, Alberta, Canada, working with clients globally."}},{"@type":"Question","name":"What results have clients seen?","acceptedAnswer":{"@type":"Answer","text":"NewLeaf Cannabis went from concept to 37 stores and a $38M acquisition. Cineplex VIP rolled out one identity across 35 locations. Neobi grew revenue 300%."}},{"@type":"Question","name":"How can we work together?","acceptedAnswer":{"@type":"Answer","text":"Fractional, retainers or scoped projects."}},{"@type":"Question","name":"How do we start?","acceptedAnswer":{"@type":"Answer","text":"Book a 30 minute call with Jeff Woods, CEO of Woods."}}]}</script>
 
 <!-- ================= 09 MEET JEFF ================= -->
 <style>
@@ -357,14 +381,14 @@ main{position:relative;z-index:1;background:var(--bg);display:block}
 @media(max-width:800px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
 </style>
 <footer class="foot" id="foot">
-  <div class="talk"><h2>Let's talk</h2><button class="mag" id="mag" data-book>Book &#8599;</button></div>
+  <div class="talk"><h2>Let's talk</h2><button class="mag" id="mag" data-book data-cta="footer">Book &#8599;</button></div>
   <div class="fgrid">
-    <div><h4>Too soon? One useful email a quarter.</h4><form class="nl" id="nl"><input type="email" placeholder="you@company.com" aria-label="Email address" required><button class="btn white" type="submit">Subscribe</button></form><p class="sample" id="nlMsg" style="margin-top:8px"></p></div>
+    <div><h4>Too soon? One useful email a quarter.</h4><form class="nl" id="nl"><input type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="email" placeholder="you@company.com" aria-label="Email address" required><button class="btn white" type="submit">Subscribe</button></form><p class="sample" id="nlMsg" style="margin-top:8px"></p></div>
     <div><h4>Explore</h4><a href="#work">Work</a><a href="#services">Services</a><a href="#belief">Studio</a></div>
     <div><h4>Company</h4><a href="#voices">Clients</a><a href="#brief">Engagements</a><a href="#top">Careers</a></div>
     <div><h4>Follow</h4><a href="https://www.instagram.com/we_are_woods">Instagram</a><a href="https://www.linkedin.com/company/wearewoods/">LinkedIn</a></div>
   </div>
-  <div class="legal"><span>Calgary <b id="clock">--:--</b> MT</span><span>&#169;2026 Woods Inc. Terms. Privacy.</span><span>Prototype v0.1. Dummy content for structure review.</span></div>
+  <div class="legal"><span>Calgary <b id="clock">--:--</b> MT</span><span>&#169;2026 Woods Inc. Brand and design agency in Calgary, Alberta. Terms. Privacy.</span><span>Prototype v0.1. Dummy content for structure review.</span></div>
 </footer>
 
 <!-- ================= MODAL + CURSOR ================= -->
@@ -402,13 +426,13 @@ const wins=[
  {n:38,pre:'$',suf:'M',h:'Zero to acquisition',p:'From concept to 37 stores and a $38M acquisition, powered by a brand built for scale.',c:'NewLeaf Cannabis',hue:30},
  {n:35,pre:'',suf:'',h:'Locations, one identity',p:'A premium theatre brand rolled out across the country with one consistent system.',c:'Cineplex VIP',hue:340},
  {n:300,pre:'',suf:'%',h:'Revenue growth',p:'A data startup repositioned from niche utility to enterprise platform.',c:'Neobi',hue:200}];
-const projects=[['Project one','Brand identity and launch',['Brand','Web'],40,52,24],['Project two','Product design for an AI platform',['UI/UX','Brand'],28,42,260],['Project three','Brand development for infrastructure',['Brand'],36,56,40],['Project four','Website and content system',['Web','Content'],30,46,160],['Project five','Campaign and social',['Marketing'],38,50,310],['Project six','Fractional marketing team',['Fractional'],30,44,90]];
+const projects=[['Alpha Honey','Luxury brand positioning and go-to-market for a honey cultivator',['Brand','Strategy'],40,52,38],['Storigami','A UK-based generative AI platform for parents',['UI/UX','Brand'],28,42,260],['Ironclad','Brand development for a fast-growing civil infrastructure company',['Brand'],36,56,20],['Cineplex VIP','One identity system rolled out across 35 locations',['Brand'],30,46,340],['Script Pharmacy','A Calgary compounding pharmacy',['Case study'],38,50,170],['Volker Stevin','An end-to-end infrastructure contractor',['Case study'],30,44,210]];
 const services=[['Brand and identity','Strategy, positioning, naming, identity systems',20],['Websites that sell','Webflow builds, UX, SEO and AEO',210],['Product and UI/UX','Apps, platforms and prototypes',280],['Marketing and social','Campaigns, content and fractional teams',350]];
 const quotes=['Placeholder quote. Two lines about the result the client got and how it felt to work with Woods.','Placeholder quote. What changed in the business after the new brand went live.','Placeholder quote. Why the team would hire Woods again tomorrow.','Placeholder quote. A short line about speed, care and the questions Woods asked.'];
 
 /* ---------- render ---------- */
 $('#logoRow').innerHTML=[...logos,...logos].map(l=>`<span>${l}</span>`).join('');
-$('#deck').innerHTML=wins.map((w,i)=>`<article class="wcard" style="z-index:${i+1}"><div class="media" style="--h:${w.hue}"><span class="lbl">${w.c} footage placeholder</span></div><div class="wtxt"><div class="num" data-n="${w.n}" data-pre="${w.pre}" data-suf="${w.suf}">${w.pre}0${w.suf}</div><h3>${w.h}</h3><p>${w.p}</p><div class="ctas"><a class="btn white" href="#wins" data-cursor="View">See the case</a>${i===2?'<button class="btn ghost" data-book>Book a call about yours</button>':''}</div></div></article>`).join('');
+$('#deck').innerHTML=wins.map((w,i)=>`<article class="wcard" style="z-index:${i+1}"><div class="media" style="--h:${w.hue}"><span class="lbl">${w.c} footage placeholder</span></div><div class="wtxt"><div class="num" data-n="${w.n}" data-pre="${w.pre}" data-suf="${w.suf}">${w.pre}0${w.suf}</div><h3>${w.h}</h3><p>${w.p}</p><div class="ctas"><a class="btn white" href="#wins" data-cursor="View">See the case</a>${i===2?'<button class="btn ghost" data-book data-cta="big-wins">Book a call about yours</button>':''}</div></div></article>`).join('');
 $('#track').innerHTML=projects.map(p=>`<a class="proj" href="#work" style="--w:${p[3]}vw;--hh:${p[4]}vh" data-cursor="View"><div class="media" style="--h:${p[5]}"></div><h3>${p[0]}</h3><p>${p[1]}</p><div class="tags">${p[2].map(t=>`<span>${t}</span>`).join('')}</div></a>`).join('')+`<a class="endcard" href="#work" data-cursor="All work">All work &#8594;</a>`;
 $('#svc').innerHTML=services.map((s,i)=>`<li><a href="#services" data-i="${i}">${s[0]}<span class="ar">&#8599;</span></a><small>${s[1]}</small></li>`).join('');
 const qcard=(t,i)=>i===1?`<div class="q vid"><div class="media" style="--h:${i*70}"></div><span class="chip"><i></i>Video testimonial placeholder</span></div>`:`<figure class="q"><p>${t}</p><figcaption class="who"><span class="av media" style="--h:${i*80}"></span><span><b>Client name</b><small>Title, Company</small></span></figcaption></figure>`;
@@ -451,19 +475,21 @@ function calendar(el){
  el.addEventListener('click',e=>{const d=e.target.closest('.d.av2'),s=e.target.closest('.s');
   if(d){el.querySelectorAll('.d').forEach(x=>x.classList.toggle('sel',x===d));day=d.dataset.d;q('dl').textContent=`December ${day}`}
   if(s){el.querySelectorAll('.s').forEach(x=>x.classList.toggle('sel',x===s));slot=s.dataset.s}
+  if(e.target.closest('[data-k="ok"]')&&day&&slot)trackEv('booking_demo_confirmed',{services:[...state.need].join('|'),engagement:state.mode,timing:state.when});
   if(e.target.closest('[data-k="ok"]'))q('done').textContent=day&&slot?`Demo only. On the live site Calendly books December ${day} at ${slot} MT and sends the invite.`:'Pick a day and a time first.'});
 }
 calendar($('#calMain'));calendar($('#calModal'));
 
 /* ---------- booking modal ---------- */
 const modal=$('#modal');let lastF=null;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;e.preventDefault();lastF=b;$('#calModal').rt();modal.classList.add('open');lenis?.stop();$('#mx').focus()});
+window.dataLayer=window.dataLayer||[];function trackEv(ev,p){dataLayer.push(Object.assign({event:ev},p))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;e.preventDefault();trackEv('book_cta_click',{cta_placement:b.dataset.cta||'other'});lastF=b;$('#calModal').rt();modal.classList.add('open');lenis?.stop();$('#mx').focus()});
 const closeM=()=>{modal.classList.remove('open');lenis?.start();lastF?.focus()};
 $('#mx').addEventListener('click',closeM);modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeM()});
 
 /* ---------- newsletter + clock ---------- */
-$('#nl').addEventListener('submit',e=>{e.preventDefault();$('#nlMsg').textContent='Thanks. Demo only, nothing was sent.'});
+$('#nl').addEventListener('submit',e=>{e.preventDefault();if(e.target.company_website.value){return}trackEv('newsletter_signup',{});$('#nlMsg').textContent='Thanks. Demo only, nothing was sent.'});
 const tick=()=>{$('#clock').textContent=new Date().toLocaleTimeString('en-CA',{timeZone:'America/Edmonton',hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,30000);
 
 /* ---------- reel canvas (placeholder footage) ---------- */
